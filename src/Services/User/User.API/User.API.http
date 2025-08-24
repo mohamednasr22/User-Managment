@@ -1,0 +1,114 @@
+### Get all staff users
+GET https://localhost:7001/api/staffusers
+Accept: application/json
+
+###
+
+### Get staff user by ID
+GET https://localhost:7001/api/staffusers/{{staffUserId}}
+Accept: application/json
+
+###
+
+### Get staff user by User ID
+GET https://localhost:7001/api/staffusers/by-user-id/{{userLoginId}}
+Accept: application/json
+
+###
+
+### Create a new staff user
+POST https://localhost:7001/api/staffusers
+Content-Type: application/json
+
+{
+  "userId": "DR001",
+  "password": "SecurePassword123!",
+  "email": "doctor.smith@hospital.com",
+  "emailConfidential": false,
+  "mobileNumber": "+966501234567",
+  "mobileConfidential": true,
+  "addressLine1": "123 Medical Center St",
+  "addressLine2": "Building A, Floor 3",
+  "city": "Riyadh",
+  "state": "Riyadh Province",
+  "country": "Saudi Arabia",
+  "postalCode": "12345",
+  "nationalIdNumber": "1234567890",
+  "nationalIdType": 1,
+  "nationalIdExpiryDate": "2025-12-31T00:00:00",
+  "nationality": "Saudi",
+  "pinCode": "1234",
+  "uploadImageUrl": "https://example.com/images/doctor-smith.jpg",
+  "hasBls": true,
+  "blsExpiryDate": "2024-12-31T00:00:00",
+  "licenseStatusCode": "ACTIVE",
+  "licenseIssuedDate": "2020-01-15T00:00:00",
+  "isSchsIssued": true,
+  "isMultiSession": false,
+  "isActive": true,
+  "endOfContract": "2025-12-31T00:00:00",
+  "gender": 1,
+  "departmentId": "{{departmentId}}",
+  "jobId": "{{jobId}}",
+  "specialityId": "{{specialityId}}",
+  "degreeId": "{{degreeId}}"
+}
+
+###
+
+### Update staff user
+PUT https://localhost:7001/api/staffusers/{{staffUserId}}
+Content-Type: application/json
+
+{
+  "userId": "DR001",
+  "password": "NewSecurePassword123!",
+  "email": "doctor.smith.updated@hospital.com",
+  "emailConfidential": false,
+  "mobileNumber": "+966501234567",
+  "mobileConfidential": true,
+  "addressLine1": "456 Medical Center St",
+  "addressLine2": "Building B, Floor 2",
+  "city": "Riyadh",
+  "state": "Riyadh Province",
+  "country": "Saudi Arabia",
+  "postalCode": "54321",
+  "nationalIdNumber": "1234567890",
+  "nationalIdType": 1,
+  "nationalIdExpiryDate": "2025-12-31T00:00:00",
+  "nationality": "Saudi",
+  "pinCode": "5678",
+  "uploadImageUrl": "https://example.com/images/doctor-smith-updated.jpg",
+  "hasBls": true,
+  "blsExpiryDate": "2024-12-31T00:00:00",
+  "licenseStatusCode": "ACTIVE",
+  "licenseIssuedDate": "2020-01-15T00:00:00",
+  "isSchsIssued": true,
+  "isMultiSession": false,
+  "isActive": true,
+  "endOfContract": "2025-12-31T00:00:00",
+  "gender": 1,
+  "departmentId": "{{departmentId}}",
+  "jobId": "{{jobId}}",
+  "specialityId": "{{specialityId}}",
+  "degreeId": "{{degreeId}}"
+}
+
+###
+
+### Delete staff user
+DELETE https://localhost:7001/api/staffusers/{{staffUserId}}
+
+###
+
+### Check if staff user exists
+GET https://localhost:7001/api/staffusers/{{staffUserId}}/exists
+Accept: application/json
+
+###
+
+### Check if staff user exists by User ID
+GET https://localhost:7001/api/staffusers/by-user-id/{{userLoginId}}/exists
+Accept: application/json
+
+###
